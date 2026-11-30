@@ -167,9 +167,9 @@ def replay(probe: dict, fake: FakeCommander) -> list[tuple]:
     ("p12_set_options_open", []),
     ("p13_holding_enable", []),
     ("p14_pipette_offset_sign", []),
-    # Auto Pipette Offset in I-Clamp: Commander's V-Clamp Holding came out 0.43 mV beyond the offset it added (P16);
-    # the fake adds the offset as read
-    ("p16_auto_offset_other_mode", [("Holding", -0.18399602, -0.183565)] * 2),
+    # Auto Pipette Offset in I-Clamp: Commander's V-Clamp Holding came out 0.43 mV beyond the offset it added (P16), on
+    # its whole millivolt, within Holding's resolution; the fake adds the offset as read
+    ("p16_auto_offset_other_mode", []),
     ("p17_meters", []),
     ("p19_mode_switch", []),
 ])
@@ -189,7 +189,7 @@ def test_the_fake_reads_back_what_commander_did_in_each_probe(name, differences)
     ("p16_auto_offset_other_mode", [
         ("Holding", -1.2856196e-07, -0.021471), ("PipetteOffset", -0.016534, 0.0), ("PipetteOffset", -0.016545104, -0.01039212),
         ("PipetteOffset", -0.016534, 0.0), ("Holding", -1.2856196e-07, -0.021471), ("HoldingEnable", False, True),
-        ("PipetteOffset", -0.016545104, -0.01039212), ("SlowCurrentInjLevel", -0.051013853, -0.051),
+        ("PipetteOffset", -0.016545104, -0.01039212),
     ]),
 ])
 def test_the_fake_reads_back_what_commander_did_in_each_probe_on_the_model_cell(name, differences):

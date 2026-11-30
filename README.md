@@ -6,7 +6,7 @@ One More MultiClamp Manager. ommm reads and sets a MultiClamp 700B through the M
 
 ommm is not a Commander replacement and not an acquisition program. Commander stays the display and the source of truth, and ommm knows nothing about the cell on the pipette.
 
-**Version 0.3.0.** It supports one MultiClamp 700B, headstage 1. Headstage 2's calls are in the API but not supported. It does not support mode switching through the MODE input (the front panel's analog input) or Commander's Auto mode switching ([What ommm does not do](docs/writes.md#what-ommm-does-not-do)).
+**Version 0.4.0.** It supports one MultiClamp 700B, headstage 1. Headstage 2's calls are in the API but not supported. It does not support mode switching through the MODE input (the front panel's analog input) or Commander's Auto mode switching ([What ommm does not do](docs/writes.md#what-ommm-does-not-do)).
 
 ## Requirements
 
@@ -20,7 +20,7 @@ On a Mac or Linux ommm imports, its tests run, it reads saved snapshots, and its
 ## Install
 
 ```
-git clone --branch v0.3.0 https://github.com/wilson-lab/ommm
+git clone --branch v0.4.0 https://github.com/wilson-lab/ommm
 cd ommm
 uv sync --locked
 uv tool install --editable .    # optional: the `ommm` command

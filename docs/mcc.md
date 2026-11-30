@@ -14,6 +14,8 @@ Everything else comes back from the file as saved. The plan's reason, on [the fa
 Feedback Resistor (V-Clamp) 5 GΩ → 500 MΩ; the mode stays V-Clamp; Feedback Resistor (I-Clamp) stays 5 GΩ. Commander closes and starts again with .../ommm-fake-5c1e9a07/mcc/20261023T195520_synthetic_vc-feedback-resistor-500-mohm.mcc, about 15 s without Commander; every handle on it dies. The file also sets everything else it holds: Holding, compensation and the output signals (set those after with set and enable) and the Options pages (only another file changes those).
 ```
 
+Changed by hand in Commander's Options > Gains, the feedback resistor needs no restart: ommm reads the new one at its next call, and `trial_record` puts the change down to `"gui"`.
+
 ## What a load does to the cell
 
 - **Commander is gone while it restarts**, and nobody can use its window meanwhile. This Amplifier, in Python or MATLAB, takes the new Commander; every other ommm program calls `reconnect()`, and a program that does not use ommm opens a new handle its own way.
