@@ -546,7 +546,7 @@ class Amplifier:
             if irms:
                 raise NotApplicable("get", None, f"MeterValue{index + 1} shows the RMS current noise, not the current, "
                                     'while Irms Meter is on: turn it off, enable("Irms Meter", on) with on false, and '
-                                    "read about 0.5 s later")
+                                    "read about 1.5 s later")
         found = known_unit(unit)
         if found is None or found[0] != shows:
             raise ValueError(f"MeterValue{index + 1} shows {shows} now: {units_wanted(shows, METER_UNITS[shows], unit)}")

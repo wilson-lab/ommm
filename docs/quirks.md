@@ -89,7 +89,7 @@ Holding sits on top of the zero the Pipette Offset sets. No function reads that 
 
 Commander keeps values on its own steps, so a readback seldom equals the Set exactly: Holding 12.3456 mV reads 11.995 mV and −20 mV reads −20.013 mV; Cp Fast τ 1.5 µs reads 1.494 µs; Cp Slow τ 100 µs reads 102.6 µs; Cp Slow 0.5 pF reads 0.476 pF (steps of 3/63 pF); Whole Cell 10 MΩ reads 10.007 MΩ; Rs Compensation Bandwidth 5 kHz reads 4.97 kHz; Bridge Balance 10 MΩ reads 9.77 MΩ; an I-Clamp Pipette Offset of +5 mV reads +4.9997 mV; Seal Test amplitude 10 mV reads 9.99687 mV (steps of 31.3 µV); Tuning 10 pA reads 10.0282 pA at 5 GΩ (steps of 31.3 fA). It also stores them as float32 ([the snapshot](install-and-testing.md#the-snapshot)).
 
-- After an Auto Pipette Offset, V-Clamp Holding and the I-Clamp Slow Current Injection level read slightly off what was set (0 mV reads −0.28 µV, −51 mV reads −51.006 mV) until the Pipette Offset is set again.
+- After an Auto Pipette Offset, V-Clamp Holding reads slightly off what was set (0 mV reads −0.28 µV) until the Pipette Offset is set again. The I-Clamp Slow Current Injection level reads up to 16 µV off, with the I-Clamp Pipette Offset (−51 mV reads −51.006 mV).
 
 **ommm:** a readback within the control's resolution (in the settings table) is `adjusted`, beyond it a `mismatch`.
 

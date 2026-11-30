@@ -38,6 +38,9 @@ A snapshot's `schema` and a write-log line's go up when a key is removed or rena
 - The docs give a write that refreshes a stale telegraph for Clampex with nothing to change: `amp.set("Primary Output", amp.get("Primary Output"))`.
 - The docs give the `pip install` line for an install from git, beside `uv add`.
 - The docs say `ommm` and `ommm --summary` only read, sending no Set and logging nothing, but select their headstage and bring its active mode's tab to the front.
+- A read-back on Commander's own step is `adjusted`, where it was a `mismatch` raised after the Set had landed: V-Clamp Holding within 0.52 mV (Commander keeps whole millivolts; it was 0.4 mV), an I-Clamp Pipette Offset within 3.2 µV (0.7 µV) and a Slow Current Injection Level within 16 µV (9 µV).
+- The refusal of the current meter while Irms Meter is on says to read about 1.5 s after turning it off, where it said 0.5 s.
+- The docs say entering I-Clamp applies what is checked on its tab and how to look first from I = 0, and that the feedback resistor changed by hand in Options > Gains needs no restart.
 - The docs say renaming the write log starts a new one, done between sessions while no program holds a mark.
 
 ## [0.3.0] - 2026-11-15

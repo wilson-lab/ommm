@@ -233,7 +233,7 @@ SETTINGS: tuple[Setting, ...] = (
     # both tabs' top rows
     Setting(
         "Holding", "Holding", "float", (VC, IC),
-        unit={VC: "mV", IC: "pA"}, limits={VC: (-1.0, 1.0)}, resolution={VC: 4e-4, IC: 7e-13},
+        unit={VC: "mV", IC: "pA"}, limits={VC: (-1.0, 1.0)}, resolution={VC: 5.2e-4, IC: 7e-13},
         enable="HoldingEnable", rf_limit_v=1.0,
         note="The holding level, applied at once while its checkbox is on. It adds to any holding level the "
         "acquisition program sends. In V-Clamp, Holding plus the level the last Auto Pipette Offset found stays "
@@ -241,7 +241,8 @@ SETTINGS: tuple[Setting, ...] = (
         "Current Injection. A value set with the checkbox off is kept, and applied when the checkbox goes on.",
         # the PDF types it BOOL, the header's double is right; the manual: ±1000 mV in 30 µV steps, I-Clamp ±1 V/Rf in
         # 0.7 pA steps at 50 MΩ (about 100 times finer at 5 GΩ), the I-Clamp resolution; help; seen on a 700B:
-        # 12.3456 mV read 11.995 mV, the range narrowed by the Auto's level, and a Set taken with its checkbox off
+        # 12.3456 mV read 11.995 mV, the range narrowed by the Auto's level, and a Set taken with its checkbox off;
+        # V-Clamp keeps whole millivolts (-6.5 mV read -5.997 mV), so a readback is up to 0.52 mV from the Set
     ),
     Setting(
         "Seal Test Amplitude", "TestSignalAmplitude", "float", (VC,),
@@ -273,18 +274,20 @@ SETTINGS: tuple[Setting, ...] = (
     ),
     Setting(
         "Pipette Offset", "PipetteOffset", "float", ALL_MODES,
-        unit=every_mode("mV"), resolution={VC: 3e-5, IC: 7e-7, I0: 7e-7}, sign={IC: -1, I0: -1},
+        unit=every_mode("mV"), resolution={VC: 3e-5, IC: 3.2e-6, I0: 3.2e-6}, sign={IC: -1, I0: -1},
         note="Zeroes the pipette's junction potential in the bath; set it before the seal. One offset per tab, I = 0 "
         "sharing I-Clamp's, each held within ±100 mV of the level the last Auto Pipette Offset found, which nothing reads.",
         # help: ±100 mV around the Auto's level, 30 µV steps in V-Clamp; seen on a 700B: one per tab, the API's I-Clamp
-        # value the panel's negated, held near the Auto's level, and 10 mV read 9.99938 mV in I-Clamp
+        # value the panel's negated, held near the Auto's level, and 10 mV read 9.99938 mV in I-Clamp, on steps of
+        # 6.234 µV (-1 mV read -0.997444 mV)
     ),
     Setting(
         "Slow Current Injection Level", "SlowCurrentInjLevel", "float", (IC,),
-        unit={IC: "mV"}, limits={IC: (-1.0, 1.0)}, resolution={IC: 9e-6}, enable="SlowCurrentInjEnable",
+        unit={IC: "mV"}, limits={IC: (-1.0, 1.0)}, resolution={IC: 1.6e-5}, enable="SlowCurrentInjEnable",
         note="The membrane potential that slow current injection keeps the cell at. It cannot be on together with "
         "Holding. Its ±1000 mV range is from the SDK's sample program.",
-        # help; limits from the TestBed's spinner, not tried; seen on a 700B: -51 mV read -50.991 mV
+        # help; limits from the TestBed's spinner, not tried; seen on a 700B: -51 mV read -50.991 mV; the level reads
+        # off by the remainder of the I-Clamp Pipette Offset on 31.25 µV steps, up to 15.6 µV
     ),
     Setting(
         "Slow Current Injection Settling Time", "SlowCurrentInjSettlingTime", "float", (IC,),
@@ -493,8 +496,9 @@ SETTINGS: tuple[Setting, ...] = (
         "Feedback Resistor", "FeedbackResistor", "enum", ALL_MODES,
         unit=every_mode("MΩ"), choices=tuple(FEEDBACK_RESISTORS.values()), route="mcc", mcc_key="ELCTRD_HSTAGE_RST_RNG",
         note="The headstage's range, Rf, on Options > Gains, one per tab: 50 MΩ, 500 MΩ, 5 GΩ or, in V-Clamp only, "
-        "50 GΩ. Read per tab as an index into these (FeedbackResistorVC1 and IC1, on headstage 2 VC2 and IC2); changed only by "
-        "restarting Commander with a .mcc file, load_config, about 15 s without Commander (docs/mcc.md).",
+        "50 GΩ. Read per tab as an index into these (FeedbackResistorVC1 and IC1, on headstage 2 VC2 and IC2); ommm changes "
+        "it only by restarting Commander with a .mcc file, load_config, about 15 s without Commander (docs/mcc.md); "
+        "changed by hand in Options > Gains it needs no restart.",
         # the header (getters only), help (Options > Gains); the indexes and the .mcc key seen on a 700B
     ),
     # actions: Commander's buttons. Their parameters are the settings above, set first.

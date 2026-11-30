@@ -86,9 +86,10 @@ def test_a_sets_t_is_taken_after_the_reads_of_what_it_also_changes(tmp_path, mon
     assert calls[sent - 1][0] < logged(amp)[-1]["t"] < calls[sent][0]
 
 
-@pytest.mark.parametrize("off_by, outcome", [(0.0, "ok"), (-3.5e-4, "adjusted"), (-1e-3, "mismatch")])
+@pytest.mark.parametrize("off_by, outcome", [(0.0, "ok"), (-3.5e-4, "adjusted"), (-5.03e-4, "adjusted"), (-1e-3, "mismatch")])
 def test_a_readback_within_the_rows_resolution_is_adjusted_and_beyond_it_a_mismatch(tmp_path, off_by, outcome):
-    # P03: Commander stores Holding on coarse steps (12.3456 mV read 11.995 mV); V-Clamp Holding's resolution is 0.4 mV
+    # P03: Commander stores V-Clamp Holding on whole millivolts (12.3456 mV read 11.995 mV, -6.5 mV read -5.99735 mV);
+    # V-Clamp Holding's resolution is 0.52 mV
     amp = amp_on(tmp_path)
     after_each_set(amp, lambda stem, value: amp.commander.dll.values.update({("V-Clamp", "Holding"): value + off_by}))
     if outcome == "mismatch":
@@ -99,6 +100,16 @@ def test_a_readback_within_the_rows_resolution_is_adjusted_and_beyond_it_a_misma
         write = amp.set("Holding", -60, "mV")
     assert write.outcome == outcome
     assert logged(amp)[-1]["outcome"] == outcome
+
+
+@pytest.mark.parametrize("label, stem, off_by", [
+    ("Slow Current Injection Level", "SlowCurrentInjLevel", 1.44e-5),  # -20 mV read -19.9856 mV on the amplifier
+    ("Pipette Offset", "PipetteOffset", -2.556e-6),  # -1 mV read -0.997444 mV on the amplifier
+])
+def test_an_i_clamp_readback_on_commanders_own_step_is_adjusted(tmp_path, label, stem, off_by):
+    amp = amp_on(tmp_path, ICLAMP, VCLAMP)
+    after_each_set(amp, lambda _, value: amp.commander.dll.values.update({("I-Clamp", stem): value + off_by}))
+    assert amp.set(label, -1, "mV").outcome == "adjusted"
 
 
 def test_a_readback_that_does_not_apply_is_a_mismatch(tmp_path):
