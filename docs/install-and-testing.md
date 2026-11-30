@@ -10,7 +10,7 @@ ommm reads and sets **one MultiClamp 700B**, headstage 1, through the MultiClamp
 ## Install
 
 ```
-git clone --branch v0.3.0 https://github.com/wilson-lab/ommm   # a release; without --branch, main
+git clone --branch v0.4.0 https://github.com/wilson-lab/ommm   # a release; without --branch, main
 cd ommm
 uv sync --locked                # .venv with ommm and its test tools
 uv tool install --editable .    # optional: the `ommm` command
@@ -19,14 +19,14 @@ uv tool update-shell            # once, if `ommm` is not found: puts uv's tool f
 
 - Clone ommm next to the code that uses it. Its own `.venv` is what other programs load: the MATLAB class loads `<ommm>/.venv` by path ([matlab.md](matlab.md)).
 - `--locked` installs exactly what `uv.lock` says and leaves the file alone. A plain `uv sync` with a newer uv can rewrite `uv.lock`, and an edited tracked file makes every snapshot's provenance read dirty.
-- **In another Python project,** `uv add git+https://github.com/wilson-lab/ommm --tag v0.3.0`, or with pip `pip install "git+https://github.com/wilson-lab/ommm@v0.3.0"`, installs the package, and its snapshots name the tag's commit ([Provenance](#provenance)). The examples and the fake's snapshots come with it (`ommm.EXAMPLES`; `uv run ommm --examples DIR` copies them to a new folder `DIR`); the scripts, the tests and the MATLAB class are in the clone only.
+- **In another Python project,** `uv add git+https://github.com/wilson-lab/ommm --tag v0.4.0`, or with pip `pip install "git+https://github.com/wilson-lab/ommm@v0.4.0"`, installs the package, and its snapshots name the tag's commit ([Provenance](#provenance)). The examples and the fake's snapshots come with it (`ommm.EXAMPLES`; `uv run ommm --examples DIR` copies them to a new folder `DIR`); the scripts, the tests and the MATLAB class are in the clone only.
 - On a Mac or Linux the same commands work: ommm imports, its tests run, and saved snapshots can be read (`ommm.load_snapshot`, `ommm.summary`, `ommm.state`, `ommm FILE`). Only talking to Commander needs Windows.
 
 ## Update
 
 ```
 git fetch --tags
-git checkout <tag>               # the release you want, e.g. v0.3.0; or `git checkout main && git pull` for the latest
+git checkout <tag>               # the release you want, e.g. v0.4.0; or `git checkout main && git pull` for the latest
 uv sync --locked                # the .venv at the new version
 uv tool upgrade ommm            # if you installed the `ommm` command
 ```

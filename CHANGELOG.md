@@ -6,6 +6,10 @@ A snapshot's `schema` and a write-log line's go up when a key is removed or rena
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-30
+
+On 2026-11-30 `scripts/rig/check_amplifier.py` ran this version's code (`13e5f65`) on the amplifier at 5 GΩ with a model cell at CELL, and every check went as expected.
+
 - A telegraph read pumps only its own window's messages while it waits, where it dispatched every message posted to the calling thread, such as a Python GUI host's timers and events.
 - A missing Commander file (the API header or DLL, or the telegraph header) or a DLL that does not load stops `ommm.Amplifier()` with a `CommanderError` (`ommm:commander` in MATLAB) naming the file and `OMMM_SDK_DIR`, where it raised Python's own error (`MATLAB:Python:PyException`), for the telegraph header only at the first telegraph.
 - `import ommm` from a clone that was never installed says to run `uv sync --locked` in it.
@@ -179,5 +183,6 @@ It started a fresh history: the build and three earlier tags (0.1.0 to 0.1.2, 20
 - `docs/coming-from-commander.md`, generated from the settings table, and `docs/quirks.md`, Commander's behaviour under the API.
 - Rig probes `scripts/rig/probes/p01` to `p24`, each one question about Commander; only `p11_relaunch_outputs.m` needs a DAQ.
 
-[Unreleased]: https://github.com/wilson-lab/ommm/compare/v0.3.0...dev
+[Unreleased]: https://github.com/wilson-lab/ommm/compare/v0.4.0...dev
+[0.4.0]: https://github.com/wilson-lab/ommm/releases/tag/v0.4.0
 [0.3.0]: https://github.com/wilson-lab/ommm/releases/tag/v0.3.0
