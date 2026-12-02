@@ -18,8 +18,9 @@ SYNTHETIC = "; synthetic"
 # besides the mode and the feedback resistors, what load_config compares with the file after a start, in the tab the
 # active mode shows, by API name: its key in that tab's section. Each read back as the file holds it after every load
 # on the rig; after a start that did not apply the file Commander showed Pulse 0 and 100 µs, and Cp Fast and Slow as
-# before the close. Holding and Pipette Offset read 0 after any load, the output signals, gains and filters are
-# positions in lists ommm does not know, and Cp Slow Tau reads x20 by another key, so none of those is compared.
+# before the close. Holding reads 0 after any load, Pipette Offset stays as it was before it, the output signals, gains
+# and filters are positions in lists ommm does not know, and Cp Slow Tau reads x20 by another key, so none of those is
+# compared.
 READ_BACK = {
     "V-Clamp": {
         "FastCompCap": "COMP_FST_MAG", "FastCompTau": "COMP_FST_TAU", "SlowCompCap": "COMP_SLW_MAG",

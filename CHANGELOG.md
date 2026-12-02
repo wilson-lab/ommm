@@ -6,6 +6,8 @@ A snapshot's `schema` and a write-log line's go up when a key is removed or rena
 
 ## [Unreleased]
 
+- Docs: a load leaves Pipette Offset as it was on both tabs, and did not apply the offset values of the file loaded (read on the amplifier 2026-12-02 with nonzero offsets, two loads of one file). `docs/mcc.md`, `docs/quirks.md` and a comment in `mcc.py` said in places that it reads 0 after a load; in the loads whose records are kept it was 0 before.
+
 ## [0.4.0] - 2026-11-30
 
 On 2026-11-30 `scripts/rig/check_amplifier.py` ran this version's code (`13e5f65`) on the amplifier at 5 GΩ with a model cell at CELL, and every check went as expected.
