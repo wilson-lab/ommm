@@ -819,8 +819,8 @@ class Amplifier:
         Commander's window, then takes a new handle, as load_config does, and closes the old one, trying every 2 s for
         up to 30 s. Reads only. After a restart Commander may show Holding off while the amplifier still holds the last
         command (docs/quirks.md): if Holding was on, turn it on, enable("Holding", True), as your first write after
-        reconnect(). Any other write, set included, may make the amplifier follow the unchecked box, and the output-signal
-        re-select ommm sends before the first write after a start has not been measured for this."""
+        reconnect(). After a restart by hand, a set as the first write, with its output-signal re-select, moved nothing in
+        three runs; after load_config that is not checked."""
         deadline = time.monotonic() + RECONNECT_S
         while True:
             try:

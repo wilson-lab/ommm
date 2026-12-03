@@ -25,7 +25,7 @@ Not here: the Options dialog's settings but the feedback resistor (External Comm
 - **Route**: API `Holding` is the API's `GetHolding` and `SetHolding`, or for a button its one function; checkbox `HoldingEnable` is the checkbox's getter and setter. `.mcc`: only restarting Commander with a `.mcc` settings file changes it, which `load_config` does ([mcc.md](mcc.md)); in brackets, its key in the file, after `AXMCD_FIELD_`.
 - **Note**: what the control does, and what to know before using it.
 
-This page is generated from ommm's settings table, `src/ommm/settings.py`, by `src/ommm/docs.py`: change either, then run `uv run python -m ommm.docs`. `tests/test_docs.py` fails while the committed page differs from what they generate.
+This page is generated from ommm's settings table, `src/ommm/settings.py`, by `src/ommm/docs.py`: change either, then run `uv run --locked python -m ommm.docs`. `tests/test_docs.py` fails while the committed page differs from what they generate.
 
 ## Settings
 

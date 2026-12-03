@@ -34,7 +34,7 @@ def test_importing_a_clone_never_installed_says_to_sync_it():
                          capture_output=True, text=True)
     assert run.returncode == 1
     assert run.stderr.splitlines()[-1] == ("ImportError: ommm is not installed in this Python: run `uv sync --locked` in the "
-                                           "clone, then `uv run python` there")
+                                           "clone, then `uv run --locked python` there")
 
 
 def test_changing_what_provenance_returns_changes_no_later_snapshot():

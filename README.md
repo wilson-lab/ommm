@@ -32,7 +32,7 @@ To update: [Update](docs/install-and-testing.md#update), then restart MATLAB.
 
 ## Quickstart
 
-Python (`uv run python` in the clone) reads and writes ([How a write works](docs/writes.md)):
+Python (`uv run --locked python` in the clone) reads and writes ([How a write works](docs/writes.md)):
 
 ```python
 import ommm
