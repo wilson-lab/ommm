@@ -5,8 +5,8 @@ Read-only. Takes a snapshot of the tab Commander shows every 0.5 s, leaving a ta
 as one JSON line to watch_<time>.jsonl in --log-dir (default ~/ommm-logs). It stops with one line when Commander
 is closed or restarted; run it again once Commander is back.
 
-    uv run python scripts/watch.py                 (until Ctrl+C)
-    uv run python scripts/watch.py --seconds 600
+    uv run --locked python scripts/watch.py                 (until Ctrl+C)
+    uv run --locked python scripts/watch.py --seconds 600
 """
 
 import argparse
