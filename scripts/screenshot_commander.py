@@ -1,6 +1,6 @@
 """Save a PNG of each MultiClamp Commander window (the main window, Options, ...), even when covered.
 
-    uv run python scripts/screenshot_commander.py [--log-dir DIR]     (default ~/ommm-logs)
+    uv run --locked python scripts/screenshot_commander.py [--log-dir DIR]     (default ~/ommm-logs)
 
 Must run in the desktop session, like Commander. PrintWindow asks each window to draw itself, so
 the image is the window's own content rather than whatever sits on top of it. No dependencies:
