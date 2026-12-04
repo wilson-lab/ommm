@@ -189,6 +189,7 @@ Save `a.snapshot()` with a trial, not `a`: a saved `ommm.Amplifier` holds no con
 
 - **The class sets MATLAB's saved Python** to ommm's interpreter, out of process, and that setting lasts into later MATLAB sessions. When it replaces a saved interpreter, it warns `ommm:pyenvChanged` with the line that puts it back, `terminate(pyenv); pyenv(Version="...", ExecutionMode="...")`; turn the warning off with `warning("off", "ommm:pyenvChanged")`.
 - **Another Python already loaded**, or a `.venv` that uv rebuilt on another Python, stops the class with `ommm:otherPython`, whose message names the fix: `terminate(pyenv)` or restart MATLAB; for a rebuilt `.venv`, set `UV_PYTHON` as [Requirements](#requirements) says, run `uv sync --locked` in the clone, then restart MATLAB.
+- **Ctrl+C in MATLAB never reaches Python as an interrupt.** About every other time it ends MATLAB's Python process instead; the class starts Python again at the next call, which takes about 10 s.
 
 ## Next to the Commander window
 
