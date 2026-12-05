@@ -209,6 +209,7 @@ Each call returns a `Write` (a frozen dataclass): `label, stem, mode, user_value
 - **6002, Commander closed or restarted:** the handles from before are dead, and a write refuses at its first call. After Commander's window, another program or another MATLAB session restarted it, `reconnect()` waits for Commander's window and takes a new handle, as `load_config` does, every 2 s for up to 30 s, and only reads; a program that does not use ommm opens a new handle its own way. From your own code, `load_config(..., confirmed=True)` is the one way to restart Commander ([mcc.md](mcc.md)); ommm never kills it.
 - **Holding after a restart.** After `load_config`, Commander comes back with Holding off and the amplifier follows it; the plan and the write say so. After someone else's restart the amplifier may still hold while Commander shows Holding off, so turn it on, `amp.enable("Holding", True)`, as your first write; ommm never turns it on itself ([quirks.md](quirks.md#holding-reads-off-after-a-restart)).
 - **The race:** the few milliseconds between ommm's last read and its Set are not protected, so a click in Commander's window then is overwritten.
+- **A Ctrl+C that lands while ommm waits for a telegraph packet is dropped:** Python prints `Exception ignored while calling ctypes callback`, and the Set finishes.
 
 ## Error codes
 

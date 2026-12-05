@@ -1,4 +1,4 @@
-"""docs/coming-from-commander.md, generated from the settings table. `uv run python -m ommm.docs` writes it, and
+"""docs/coming-from-commander.md, generated from the settings table. `uv run --locked python -m ommm.docs` writes it, and
 tests/test_docs.py fails while the committed page differs from what the table gives."""
 
 from pathlib import Path
@@ -89,7 +89,7 @@ changes it, which `load_config` does ([mcc.md](mcc.md)); in brackets, its key in
 - **Note**: what the control does, and what to know before using it.
 
 This page is generated from ommm's settings table, `src/ommm/settings.py`, by `src/ommm/docs.py`: change either, \
-then run `uv run python -m ommm.docs`. `tests/test_docs.py` fails while the committed page differs from what they \
+then run `uv run --locked python -m ommm.docs`. `tests/test_docs.py` fails while the committed page differs from what they \
 generate.
 """
 

@@ -1,5 +1,5 @@
 """docs/coming-from-commander.md is generated from the settings table; after changing the table, regenerate the page
-with `uv run python -m ommm.docs` and commit both. The README's summary box and the docs' state() example are
+with `uv run --locked python -m ommm.docs` and commit both. The README's summary box and the docs' state() example are
 what ommm prints for the fake's vclamp.json (ommm.EXAMPLES)."""
 
 import os
@@ -16,7 +16,7 @@ from ommm.sdk import sdk_file
 
 def test_the_committed_page_is_the_generated_one():
     assert PAGE.read_text(encoding="utf-8") == coming_from_commander(), (
-        "docs/coming-from-commander.md differs from the settings table: run `uv run python -m ommm.docs` and commit it"
+        "docs/coming-from-commander.md differs from the settings table: run `uv run --locked python -m ommm.docs` and commit it"
     )
 
 

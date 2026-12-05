@@ -81,7 +81,7 @@ def find_provenance(package_dir: Path, direct_url: str | None) -> dict:
 try:
     _INSTALLED = distribution("ommm")
 except PackageNotFoundError:  # a clone's src on the path, never installed
-    raise ImportError("ommm is not installed in this Python: run `uv sync --locked` in the clone, then `uv run python` there") from None
+    raise ImportError("ommm is not installed in this Python: run `uv sync --locked` in the clone, then `uv run --locked python` there") from None
 __version__ = _INSTALLED.version
 _PROVENANCE = {"version": __version__, **find_provenance(Path(__file__).parent, _INSTALLED.read_text("direct_url.json"))}
 
