@@ -5,7 +5,7 @@ ommm reads and sets **one MultiClamp 700B**, headstage 1, through the MultiClamp
 - **Set up:** [Install](#install) · [Update](#update) · [Python and MATLAB versions](#python-and-matlab-versions) · [Commander's install folder](#commanders-install-folder-ommm_sdk_dir) · [the write log's folder](#the-write-logs-folder-ommm_log_dir)
 - **Run:** [next to Commander](#running-next-to-commander) · [the `ommm` command and the scripts](#the-ommm-command-and-the-scripts) · [checking ommm against your Commander](#checking-ommm-against-your-commander)
 - **Read and write:** [how a write works](writes.md) · [the snapshot](#the-snapshot) · [provenance](#provenance) · [`state()` and `summary()`](#state-and-summary) · [output scales](#output-scales-at-gain-1) · [feedback resistor indexes](#feedback-resistor-range-indexes) · [error codes](writes.md#error-codes)
-- **Test:** [tests](#tests) · [the fake](#the-fake) · [what has been tested](#what-has-been-tested) · [planned](#planned)
+- **Test:** [tests](#tests) · [the fake](#the-fake) · [what has been tested](#what-has-been-tested)
 
 ## Install
 
@@ -114,7 +114,7 @@ uv run --locked python scripts/rig/check_amplifier.py --no-cell-attached
 uv run --locked python scripts/rig/check_amplifier.py --model-cell CELL
 ```
 
-Records of past runs are in `tests/data/rig/`; `pytest` replays them on the fake. A record's header names the probe it was recorded under (`header.probe`); the probes themselves are no longer in the repository; what they found is in [quirks.md](quirks.md).
+Records of past runs are in `tests/data/rig/`; `pytest` replays them on the fake. A record's header names the probe it was recorded under (`header.probe`); what the probes found is in [quirks.md](quirks.md).
 
 ## The snapshot
 
@@ -272,13 +272,9 @@ Neither suite reaches the DLL calls or the telegraph read, which need Windows an
 - **Examples:** the four scripts in `src/ommm/examples/`, each run whole from Python or MATLAB on the model cell at CELL. On an amplifier the active ones stop before their confirmed loads while `setup` is still ommm's example file: point it at your own saved file.
 - **Off the rig:** the Python and MATLAB test suites on macOS against the fake Commander, and the MATLAB suite on Windows; `pytest` also checks Commander's API header when `OMMM_SDK_DIR` is set.
 - **Headstage 2:** alone and beside headstage 1, on the fake from Python and MATLAB. On a 700B, unplugged, and plugged in with nothing on it beside headstage 1 on the model cell: Holding, a gain and a mode change on each headstage; Commander's selection from two handles and from two programs; the tabs; the feedback resistors and meters; the telegraph; `load_config` with a file of both headstages and a file of headstage 1 alone. Not supported.
+- **Not yet run:** on a real cell.
 - **Not supported:** the MultiClamp 700A.
 
 Details of each run are kept by the maintainers.
-
-### Planned
-
-- **A real cell**, from an acquisition program.
-- **The oscillation killer at work:** Rs Compensation at 500 MΩ stepped to 100 % on the model cell, at CELL and at PATCH with Whole Cell on, did not make it act ([quirks.md](quirks.md#whole-cell-at-500-mω-on-the-model-cell)); a real cell may.
 
 What is still open about Commander is in [quirks.md](quirks.md#not-seen-yet).
